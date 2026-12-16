@@ -19,8 +19,7 @@ concurrency:
 
 jobs:
   build:
-    # The mdbook-quiz "full" release, which includes the quiz JavaScript, is only
-    # published for x86_64 Linux. ubuntu-24.04 is that architecture.
+    # mdbook-quiz publishes Linux binaries for x86_64. ubuntu-24.04 is that architecture.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +32,7 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/mdbook.tar.gz" \
             https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz
           curl -fsSL -o "$RUNNER_TEMP/quiz.tar.gz" \
-            https://github.com/cognitive-engineering-lab/mdbook-quiz/releases/download/v0.5.0/mdbook-quiz_x86_64-unknown-linux-gnu_full.tar.gz
+            https://github.com/cognitive-engineering-lab/mdbook-quiz/releases/download/v0.5.0/mdbook-quiz_x86_64-unknown-linux-gnu_bare.tar.gz
           tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$tools"
           tar -xzf "$RUNNER_TEMP/quiz.tar.gz" -C "$tools"
           echo "$tools" >> "$GITHUB_PATH"
