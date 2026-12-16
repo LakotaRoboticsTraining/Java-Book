@@ -20,6 +20,9 @@ fullscreen = true
 command = "python3 tools/listing_preprocessor.py"
 
 [output.html]
+# GitHub Pages publishes this repo at /Java-Book/. The 404 page needs that
+# path so its CSS and scripts still load when a link is missing.
+site-url = "/Java-Book/"
 # The copy button copies hidden lines too, so copying a listing always gets the whole program.
 additional-js = ["theme/copy-full-code.js"]
 
